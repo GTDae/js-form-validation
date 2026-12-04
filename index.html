@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form validation with JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Join the list</h1>
+    <p class="intro">A practice form. Nothing is sent anywhere.</p>
+
+    <!-- novalidate switches off the browser's own error bubbles.
+         Every check and every message comes from script.js. -->
+    <form id="signup" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error">
+        <p class="error" id="email-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="country">Country</label>
+        <select id="country" name="country" required aria-describedby="country-error">
+          <option value="">Choose a country</option>
+          <option value="ZA">South Africa</option>
+          <option value="NA">Namibia</option>
+          <option value="BW">Botswana</option>
+          <option value="GB">United Kingdom</option>
+          <option value="US">United States</option>
+        </select>
+        <p class="error" id="country-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="postal">Postal code</label>
+        <input type="text" id="postal" name="postal" required autocomplete="postal-code" aria-describedby="postal-error">
+        <p class="error" id="postal-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="8" autocomplete="new-password" aria-describedby="password-error">
+        <p class="error" id="password-error" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" name="confirm" required autocomplete="new-password" aria-describedby="confirm-error">
+        <p class="error" id="confirm-error" aria-live="polite"></p>
+      </div>
+
+      <button type="submit">Sign up</button>
+      <p class="form-message" id="form-message" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>
