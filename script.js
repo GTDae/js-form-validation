@@ -18,6 +18,10 @@ const POSTAL_RULES = {
   US: { pattern: /^\d{5}(-\d{4})?$/, hint: "5 digits, like 90210" },
 };
 
+// A third answer a validator may give, beside a message and "": the field
+// cannot be judged yet. It is shown neither red nor green.
+const WAITING = Symbol("waiting");
+
 const validators = {
   email(form) {
     const input = form.elements.email;
@@ -36,7 +40,9 @@ const validators = {
   postal(form) {
     const rule = POSTAL_RULES[form.elements.country.value];
     const value = form.elements.postal.value.trim();
-    if (!rule) return value === "" ? "Enter your postal code." : "";
+    // No country chosen yet, so there is no rule to check the code against.
+    // Calling it right would be a guess, and so would calling it wrong.
+    if (!rule) return value === "" ? "Enter your postal code." : WAITING;
     if (rule.pattern === null) return ""; // nothing to check for this country
     if (value === "") return "Enter your postal code.";
     if (!rule.pattern.test(value)) return `A postal code there is ${rule.hint}.`;
@@ -68,15 +74,20 @@ const touched = new Set(); // names of the fields the user has left at least onc
 
 function showField(name) {
   const input = form.elements[name];
-  const message = validators[name](form);
+  const answer = validators[name](form);
+  const waiting = answer === WAITING;
+  const message = waiting ? "" : answer;
+  const errorLine = document.querySelector(`#${name}-error`);
 
   // setCustomValidity tells the browser the field is invalid (any text) or
   // valid (""). That is what makes :user-invalid and :user-valid match in CSS.
   input.setCustomValidity(message);
   input.setAttribute("aria-invalid", String(message !== ""));
   input.classList.toggle("invalid", message !== "");
-  input.classList.toggle("valid", message === "");
-  document.querySelector(`#${name}-error`).textContent = message;
+  input.classList.toggle("valid", message === "" && !waiting);
+  input.classList.toggle("waiting", waiting);
+  errorLine.textContent = waiting ? "This is checked once you choose a country." : message;
+  errorLine.classList.toggle("hint", waiting);
   return message === "";
 }
 

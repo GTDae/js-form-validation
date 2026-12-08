@@ -47,8 +47,13 @@ input, select {
 input:user-invalid, select:user-invalid, .invalid { border-color: var(--red); }
 input:user-valid, select:user-valid, .valid { border-color: var(--green); }
 
+/* Cannot be judged yet, so neither colour. It comes after the two rules
+   above and has the same weight, which is why it wins over :user-valid. */
+input.waiting { border-color: var(--line); }
+
 /* Always takes up one line, so the form does not jump when a message appears. */
 .error { min-height: 1.5em; color: var(--red); font-size: 0.85rem; }
+.error.hint { color: var(--muted); }
 
 button {
   width: 100%;
